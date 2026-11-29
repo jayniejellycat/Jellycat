@@ -1,0 +1,201 @@
+/* Science Behind page only. Every class starts with sci- */
+.sci-wrap { max-width: 1100px; padding-bottom: 60px; color: var(--charcoal); }
+
+.sci-section { margin-top: 56px; }
+.sci-section h2 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); color: var(--deep-olive); }
+.sci-eyebrow { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-olive); }
+.sci-lead { max-width: 720px; margin: 0 0 20px; line-height: 1.6; color: var(--warm-gray); }
+
+/* Key facts */
+.sci-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.sci-fact { padding: 22px; border-radius: 20px; background: var(--sage); }
+.sci-fact b { display: block; margin-bottom: 6px; font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 500; color: var(--deep-olive); }
+.sci-fact span { font-size: 14px; line-height: 1.5; color: var(--warm-gray); }
+
+/* Ear to calm path */
+.sci-path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.sci-step {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: 2px solid var(--soft-stone);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.sci-step:hover { background: var(--sage); }
+.sci-step.is-on { border-color: var(--deep-olive); background: var(--sage); }
+.sci-step-title { font-size: 14px; font-weight: 600; text-align: center; }
+.sci-badge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--soft-stone);
+  color: var(--charcoal);
+  font-weight: 700;
+}
+.sci-step.is-done .sci-badge { background: var(--eucalyptus); color: var(--ivory); }
+.sci-step.is-on .sci-badge { background: var(--deep-olive); color: var(--ivory); }
+
+.sci-panel {
+  margin-top: 16px;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--soft-stone);
+  border-radius: 24px;
+  background: var(--ivory);
+}
+.sci-panel h3 { margin: 0 0 8px; font-size: 24px; color: var(--deep-olive); }
+.sci-panel p { max-width: 720px; margin: 0; line-height: 1.7; }
+.sci-panel .sci-eyebrow { margin-bottom: 6px; color: var(--warm-gray); }
+.sci-panel-nav { display: flex; gap: 10px; margin-top: 20px; }
+
+/* Buttons and chips */
+.sci-btn {
+  padding: 11px 22px;
+  border: 2px solid var(--deep-olive);
+  border-radius: 999px;
+  background: var(--deep-olive);
+  color: var(--ivory);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sci-btn:hover { background: var(--charcoal); border-color: var(--charcoal); }
+.sci-btn.ghost { background: transparent; color: var(--deep-olive); border-color: var(--soft-stone); }
+.sci-btn.ghost:hover { background: var(--sage); }
+.sci-btn.light { background: var(--ivory); color: var(--deep-olive); border-color: var(--ivory); }
+.sci-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.sci-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.sci-chip {
+  padding: 8px 18px;
+  border: 2px solid var(--soft-stone);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+  cursor: pointer;
+}
+.sci-chip.is-on { border-color: var(--deep-olive); background: var(--deep-olive); color: var(--ivory); }
+
+.sci-btn:focus-visible, .sci-chip:focus-visible, .sci-step:focus-visible, .sci-myth-q:focus-visible {
+  outline: 2px solid var(--eucalyptus);
+  outline-offset: 3px;
+}
+
+/* Research cards */
+.sci-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.sci-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid var(--soft-stone);
+  border-radius: 24px;
+  background: var(--ivory);
+  box-shadow: 0 8px 24px rgba(80, 92, 73, 0.08);
+}
+.sci-card h3 { margin: 14px 0 8px; font-size: 21px; color: var(--charcoal); }
+.sci-card p { margin: 0; line-height: 1.6; color: var(--warm-gray); }
+.sci-card-top { display: flex; flex-wrap: wrap; gap: 8px; }
+.sci-topic,
+.sci-strength {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.sci-topic { background: var(--sage); color: var(--deep-olive); }
+.sci-strength { border: 1px solid currentColor; }
+.sci-strength.strong { color: var(--deep-olive); }
+.sci-strength.promising { color: var(--eucalyptus); }
+.sci-strength.mixed { color: var(--warm-gray); }
+.sci-source { margin-top: auto !important; padding-top: 14px; font-size: 13px; font-style: italic; }
+
+/* Myth or fact */
+.sci-myths { display: grid; gap: 12px; }
+.sci-myth { border: 1px solid var(--soft-stone); border-radius: 18px; background: var(--ivory); overflow: hidden; }
+.sci-myth.is-open { border-color: var(--deep-olive); }
+.sci-myth-q {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 20px;
+  border: none;
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.sci-plus { margin-left: auto; font-size: 22px; color: var(--deep-olive); }
+.sci-myth-a { margin: 0; padding: 0 20px 20px; line-height: 1.6; color: var(--warm-gray); }
+.sci-tag {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--soft-stone);
+  color: var(--charcoal);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.sci-tag.fact { background: var(--deep-olive); color: var(--ivory); }
+
+/* Noise colors */
+.sci-chip { display: inline-flex; align-items: center; gap: 8px; }
+.sci-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--soft-stone); }
+.sci-dot.white { background: #ffffff; }
+.sci-dot.pink { background: #e7b9b4; }
+.sci-dot.brown { background: #8a6a4f; }
+.sci-noise dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 12px 0 0; }
+.sci-noise dt { font-weight: 700; color: var(--deep-olive); }
+.sci-noise dd { margin: 0; line-height: 1.6; }
+.sci-tip { margin-top: 18px !important; font-size: 14px; color: var(--warm-gray); }
+
+/* References (APA hanging indent) */
+.sci-refs { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.sci-refs li { padding-left: 2em; text-indent: -2em; line-height: 1.6; font-size: 15px; color: var(--warm-gray); }
+.sci-refs a { color: var(--deep-olive); word-break: break-all; }
+
+/* Safety note and closing */
+.sci-callout {
+  margin-top: 56px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--eucalyptus);
+  border-radius: 12px;
+  background: var(--sage);
+  line-height: 1.6;
+}
+.sci-closing {
+  margin-top: 32px;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 28px;
+  background: var(--deep-olive);
+  color: var(--ivory);
+  text-align: center;
+}
+.sci-closing h2 { margin: 0 0 8px; color: var(--ivory); }
+.sci-closing p { margin: 0 0 20px; opacity: 0.85; }
+
+@media (max-width: 760px) {
+  .sci-noise dl { grid-template-columns: 1fr; gap: 2px; }
+  .sci-noise dd { margin-bottom: 10px; }
+  .sci-path { grid-template-columns: 1fr; }
+  .sci-step { grid-template-columns: auto 1fr; justify-items: start; align-items: center; }
+  .sci-step-title { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sci-step { transition: none; }
+}
