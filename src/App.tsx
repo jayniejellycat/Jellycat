@@ -9,6 +9,7 @@ import Relaxation from './pages/Relaxation'
 import Wellness from './pages/Wellness'
 import Science from './pages/Science'
 import Subscription from './pages/Subscription'
+import Contact from './pages/contact'
 
 function App() {
   const [activePage, setActivePage] = useState('Home')
@@ -21,6 +22,7 @@ function App() {
       case 'Wellness Insights': return <Wellness />
       case 'Science Behind': return <Science />
       case 'Subscription': return <Subscription />
+      case 'Contact': return <Contact />
       default: return <Home onNavigate={setActivePage} />
     }
   }

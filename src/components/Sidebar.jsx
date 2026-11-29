@@ -14,6 +14,7 @@ const items = [
   { page: 'Wellness Insights', icon: icon(<path d="M3 12h4l3-8 4 16 3-8h4" />) },
   { page: 'Science Behind', icon: icon(<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />) },
   { page: 'Subscription', icon: icon(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></>) },
+  { page: 'Contact', icon: icon(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>) },
 ];
 
 function Sidebar({ activePage, onNavigate }) {
