@@ -1,0 +1,138 @@
+/* Dark theme, pop-up notifications and shared modal styles. */
+
+body { transition: background-color 0.3s ease, color 0.3s ease; }
+
+[data-theme='dark'] {
+  --sage: #2b2f25;
+  --deep-olive: #c3c99f;
+  --eucalyptus: #5d6248;
+  --ivory: #1b1d17;
+  --charcoal: #ebeadd;
+  --soft-stone: #3b4033;
+  --warm-gray: #aeb09c;
+  color-scheme: dark;
+}
+
+/* Sidebar keeps light icons on a deep olive background */
+[data-theme='dark'] .sidebar { background: #23261e; color: #e9ead8; }
+[data-theme='dark'] .sidebar button { color: #e9ead8; }
+
+/* Places that use fixed light colors instead of the color variables */
+[data-theme='dark'] .header-search input { background: #262920; box-shadow: none; }
+[data-theme='dark'] .home-hero,
+[data-theme='dark'] .home-card { background: linear-gradient(145deg, #262920, var(--ivory)); border-color: #2f3329; }
+[data-theme='dark'] .art { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; opacity: 0.85; }
+[data-theme='dark'] .ct-hero { background: linear-gradient(145deg, #262920, var(--sage)); }
+[data-theme='dark'] .ct-card,
+[data-theme='dark'] .ct-faq-item,
+[data-theme='dark'] .ct-input,
+[data-theme='dark'] .sub-field input,
+[data-theme='dark'] .sub-modal,
+[data-theme='dark'] .sub-table { background: #23261e; }
+[data-theme='dark'] .ct-input.has-error { background: #3a2520; }
+[data-theme='dark'] .ct-error,
+[data-theme='dark'] .sub-error,
+[data-theme='dark'] .nm-error { color: #f0a58f; }
+
+/* Pop-up notifications */
+.nm-toasts {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 40px));
+}
+.nm-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--deep-olive);
+  border-radius: 14px;
+  background: var(--ivory);
+  color: var(--charcoal);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  animation: nm-toast-in 0.3s ease;
+}
+.nm-toast strong { display: block; font-size: 15px; }
+.nm-toast p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--warm-gray); }
+.nm-toast button {
+  border: none;
+  background: none;
+  color: var(--warm-gray);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+@keyframes nm-toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* Shared modal and form */
+.nm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 22, 17, 0.5);
+}
+.nm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--ivory);
+  color: var(--charcoal);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+.nm-modal h2 { margin: 0 0 4px; }
+.nm-modal-sub { margin: 0 0 20px; color: var(--warm-gray); }
+.nm-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: none;
+  color: var(--warm-gray);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.nm-field { display: block; margin-bottom: 14px; }
+.nm-field span { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.nm-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--soft-stone);
+  border-radius: 12px;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font: inherit;
+}
+.nm-field input:focus { outline: none; border-color: var(--deep-olive); }
+.nm-error { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: #a1452f; }
+.nm-btn {
+  width: 100%;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--deep-olive);
+  color: var(--ivory);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.nm-btn:hover { background: var(--charcoal); }
+.nm-btn:focus-visible { outline: 2px solid var(--eucalyptus); outline-offset: 3px; }
+.nm-demo { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--warm-gray); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+  .nm-toast { animation: none; }
+}

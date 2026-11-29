@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './subscription.css';
+import { useApp } from '../AppContext';
 
 /* Edit plans here: names, prices and features all come from this list. */
 const PLANS = [
@@ -107,8 +108,6 @@ const HIGHLIGHTS = [
   },
 ];
 
-const STORAGE_KEY = 'neuromind-plan';
-
 function Cell({ value }) {
   if (value === 'Yes') return <span className="sub-yes" aria-label="Included">✓</span>;
   if (value === 'No') return <span className="sub-no" aria-label="Not included">–</span>;
@@ -116,13 +115,7 @@ function Cell({ value }) {
 }
 
 function Subscription() {
-  const [current, setCurrent] = useState(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) || '';
-    } catch {
-      return '';
-    }
-  });
+  const { plan: current, choosePlan, account, signUp } = useApp();
   const [picked, setPicked] = useState(null); // plan shown in the sign-up window
   const [form, setForm] = useState({ name: '', email: '' });
   const [error, setError] = useState('');
@@ -137,6 +130,7 @@ function Subscription() {
 
   function openModal(plan) {
     setPicked(plan);
+    setForm({ name: account ? account.name : '', email: account ? account.email : '' });
     setDone(false);
     setError('');
   }
@@ -151,12 +145,8 @@ function Subscription() {
     e.preventDefault();
     if (!form.name.trim()) return setError('Please enter your name.');
     if (!/^\S+@\S+\.\S+$/.test(form.email)) return setError('Please enter a valid email address.');
-    try {
-      localStorage.setItem(STORAGE_KEY, picked.id);
-    } catch {
-      /* storage blocked, the demo still works for this visit */
-    }
-    setCurrent(picked.id);
+    if (!account) signUp({ name: form.name.trim(), email: form.email.trim() });
+    choosePlan(picked.id);
     setDone(true);
   }
 

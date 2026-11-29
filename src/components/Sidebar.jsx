@@ -1,3 +1,4 @@
+import { useApp } from '../AppContext';
 import './Sidebar.css';
 
 const icon = (path) => (
@@ -18,6 +19,9 @@ const items = [
 ];
 
 function Sidebar({ activePage, onNavigate }) {
+  const { theme, toggleTheme } = useApp();
+  const isDark = theme === 'dark';
+
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
@@ -40,14 +44,27 @@ function Sidebar({ activePage, onNavigate }) {
         </button>
       ))}
 
-      <button className="sidebar-btn" aria-label="Settings" title="Settings">
+      <button
+        className={`sidebar-btn ${activePage === 'Settings' ? 'active' : ''}`}
+        onClick={() => onNavigate('Settings')}
+        aria-label="Settings"
+        title="Settings"
+      >
         {icon(<><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></>)}
       </button>
 
       <div className="sidebar-spacer" />
 
-      <button className="sidebar-btn" aria-label="Dark mode" title="Dark mode">
-        {icon(<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />)}
+      <button
+        className="sidebar-btn"
+        onClick={toggleTheme}
+        aria-pressed={isDark}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={isDark ? 'Light mode' : 'Dark mode'}
+      >
+        {isDark
+          ? icon(<><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>)
+          : icon(<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />)}
       </button>
     </aside>
   );

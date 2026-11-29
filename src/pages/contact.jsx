@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './contact.css';
+import { useApp } from '../AppContext';
 
 const REASONS = [
   'General Question',
@@ -87,7 +88,10 @@ function validate(values) {
 }
 
 function Contact() {
-  const [values, setValues] = useState(EMPTY);
+  const { account, notify } = useApp();
+  // If you are signed in, your name and email are filled in for you
+  const blank = () => ({ ...EMPTY, name: account ? account.name : '', email: account ? account.email : '' });
+  const [values, setValues] = useState(blank);
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
   const [sentTo, setSentTo] = useState(''); // first name shown in the confirmation
@@ -131,7 +135,8 @@ function Contact() {
       return;
     }
     setSentTo(values.name.trim().split(' ')[0]);
-    setValues(EMPTY);
+    notify('messages', 'Message received (demo)', `Your "${values.reason}" message was saved here only. Nothing was emailed.`);
+    setValues(blank());
     setTouched({});
     setErrors({});
   }
