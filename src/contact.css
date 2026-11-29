@@ -1,0 +1,33 @@
+.contact {
+  background-color: #ececec;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.contact h1 {
+  background-color: #c7cdbf;
+  color: #363f47;
+  font-size: 30px;
+  text-align: left;
+}
+.contact h2 {
+  color: #363f47;
+  font-size: 40px;
+  text-align: center;
+}
+.contact p {
+  background-color: #c7cdbf;
+  color: #363f47;
+  font-size: 25px;
+  text-align: center;
+}
+.contact button {
+  background-color: #c7cdbf;
+  color: #363f47;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 25px;
+  margin: 10px;
+}
