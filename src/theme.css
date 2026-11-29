@@ -136,3 +136,9 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
   body { transition: none; }
   .nm-toast { animation: none; }
 }
+/* Sound Studio cards in dark mode */
+[data-theme='dark'] .info-card {
+  background: linear-gradient(145deg, #2a2e24, var(--ivory) 55%, var(--sage));
+  border-color: #33372c;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
