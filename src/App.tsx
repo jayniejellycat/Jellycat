@@ -8,6 +8,7 @@ import SoundStudio from './pages/SoundStudio'
 import Relaxation from './pages/Relaxation'
 import Wellness from './pages/Wellness'
 import Science from './pages/Science'
+import Subscription from './pages/Subscription'
 
 function App() {
   const [activePage, setActivePage] = useState('Home')
@@ -19,6 +20,7 @@ function App() {
       case 'Relaxation Library': return <Relaxation />
       case 'Wellness Insights': return <Wellness />
       case 'Science Behind': return <Science />
+      case 'Subscription': return <Subscription />
       default: return <Home onNavigate={setActivePage} />
     }
   }

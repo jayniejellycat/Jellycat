@@ -8,8 +8,12 @@ const icon = (path) => (
 
 const items = [
   { page: 'Home', icon: icon(<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />) },
+  { page: 'Solutions', icon: icon(<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />) },
   { page: 'Sound Studio', icon: icon(<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4" />) },
   { page: 'Relaxation Library', icon: icon(<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14" />) },
+  { page: 'Wellness Insights', icon: icon(<path d="M3 12h4l3-8 4 16 3-8h4" />) },
+  { page: 'Science Behind', icon: icon(<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />) },
+  { page: 'Subscription', icon: icon(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18M7 15h4" /></>) },
 ];
 
 function Sidebar({ activePage, onNavigate }) {
@@ -21,7 +25,6 @@ function Sidebar({ activePage, onNavigate }) {
           <path d="M24 36C14 36 7 30 5 20 14 20 21 26 24 36Z" />
           <path d="M24 36C34 36 41 30 43 20 34 20 27 26 24 36Z" />
         </svg>
-        <span className="sidebar-name">Neuromind</span>
       </div>
 
       {items.map((item) => (
