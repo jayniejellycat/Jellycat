@@ -2,8 +2,8 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import './Relaxation.css';
 
 /* ------------------------------------------------------------------ */
-/*  Data – add real audio files later under /public/audio/            */
-/*  Example: audioSrc: '/audio/after-work-unwind.mp3'                 */
+/*  Data – audio files live in /public/audio/                         */
+/*  Each file is named after the sound's id, e.g. rainfall.wav        */
 /* ------------------------------------------------------------------ */
 
 const CATEGORIES = [
@@ -31,7 +31,7 @@ const EXPERIENCES = [
     category: 'After-Work Unwind',
     duration: 10,
     image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80',
-    audioSrc: null, // replace with '/audio/unwind-after-work.mp3'
+    audioSrc: '/audio/unwind-after-work.wav',
     featured: true,
   },
   {
@@ -41,7 +41,7 @@ const EXPERIENCES = [
     category: 'Deep Sleep',
     duration: 60,
     image: 'https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/rainy-night-sleep.wav',
     featured: true,
   },
   {
@@ -51,7 +51,7 @@ const EXPERIENCES = [
     category: 'Stress Relief Breaks',
     duration: 5,
     image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/reset-your-mind.wav',
     featured: true,
   },
   {
@@ -61,7 +61,7 @@ const EXPERIENCES = [
     category: 'Nature Soundscapes',
     duration: 15,
     image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/forest-escape.wav',
     featured: true,
   },
 
@@ -73,7 +73,7 @@ const EXPERIENCES = [
     category: 'After-Work Unwind',
     duration: 12,
     image: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/soft-ambient-dusk.wav',
   },
   {
     id: 'evening-breeze',
@@ -82,7 +82,7 @@ const EXPERIENCES = [
     category: 'After-Work Unwind',
     duration: 18,
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/evening-breeze.wav',
   },
 
   // Deep Sleep
@@ -93,7 +93,7 @@ const EXPERIENCES = [
     category: 'Deep Sleep',
     duration: 45,
     image: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/ocean-night.wav',
   },
   {
     id: 'nighttime-ambience',
@@ -102,7 +102,7 @@ const EXPERIENCES = [
     category: 'Deep Sleep',
     duration: 90,
     image: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/nighttime-ambience.wav',
   },
   {
     id: 'gentle-sleep-music',
@@ -111,7 +111,7 @@ const EXPERIENCES = [
     category: 'Deep Sleep',
     duration: 40,
     image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/gentle-sleep-music.wav',
   },
 
   // Stress Relief Breaks
@@ -122,7 +122,7 @@ const EXPERIENCES = [
     category: 'Stress Relief Breaks',
     duration: 3,
     image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/three-minute-reset.wav',
   },
   {
     id: 'five-minute-breath',
@@ -131,7 +131,7 @@ const EXPERIENCES = [
     category: 'Stress Relief Breaks',
     duration: 5,
     image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/five-minute-breath.wav',
   },
   {
     id: 'ten-minute-calm',
@@ -140,7 +140,7 @@ const EXPERIENCES = [
     category: 'Stress Relief Breaks',
     duration: 10,
     image: 'https://images.unsplash.com/photo-1499209974431-9edd3ac35811?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/ten-minute-calm.wav',
   },
 
   // Guided Relaxation
@@ -151,7 +151,7 @@ const EXPERIENCES = [
     category: 'Guided Relaxation',
     duration: 8,
     image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/guided-breathing.wav',
   },
   {
     id: 'body-relaxation',
@@ -160,7 +160,7 @@ const EXPERIENCES = [
     category: 'Guided Relaxation',
     duration: 15,
     image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/body-relaxation.wav',
   },
   {
     id: 'mindfulness-session',
@@ -169,7 +169,7 @@ const EXPERIENCES = [
     category: 'Guided Relaxation',
     duration: 12,
     image: 'https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/mindfulness-session.wav',
   },
 
   // Nature Soundscapes
@@ -180,7 +180,7 @@ const EXPERIENCES = [
     category: 'Nature Soundscapes',
     duration: 30,
     image: 'https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/rainfall.wav',
   },
   {
     id: 'forest-ambience',
@@ -189,7 +189,7 @@ const EXPERIENCES = [
     category: 'Nature Soundscapes',
     duration: 25,
     image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/forest-ambience.wav',
   },
   {
     id: 'ocean-waves',
@@ -198,7 +198,7 @@ const EXPERIENCES = [
     category: 'Nature Soundscapes',
     duration: 20,
     image: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/ocean-waves.wav',
   },
   {
     id: 'birds-chirping',
@@ -207,7 +207,7 @@ const EXPERIENCES = [
     category: 'Nature Soundscapes',
     duration: 15,
     image: 'https://images.unsplash.com/photo-1444927714506-8492d94b4e3d?w=600&q=80',
-    audioSrc: null,
+    audioSrc: '/audio/birds-chirping.wav',
   },
 ];
 
@@ -248,12 +248,37 @@ export default function Relaxation() {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.8);
 
+  // Which audio files are actually in /public/audio (true = found, false = missing)
+  const [available, setAvailable] = useState({});
+
   const audioRef = useRef(null);
 
   // Persist favorites
   useEffect(() => {
     localStorage.setItem('neuromind-favorites', JSON.stringify(favorites));
   }, [favorites]);
+
+  // Check which audio files exist, so missing ones show "Audio pending"
+  useEffect(() => {
+    let cancelled = false;
+    EXPERIENCES.forEach((exp) => {
+      fetch(exp.audioSrc, { method: 'HEAD' })
+        .then((res) => {
+          // A missing file comes back as the site's HTML page, so treat HTML as "not found"
+          const type = res.headers.get('content-type') || '';
+          const found = res.ok && !type.includes('text/html');
+          if (!cancelled) setAvailable((prev) => ({ ...prev, [exp.id]: found }));
+        })
+        .catch(() => {
+          if (!cancelled) setAvailable((prev) => ({ ...prev, [exp.id]: false }));
+        });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const isMissing = (exp) => available[exp.id] === false;
 
   // Audio element event listeners
   useEffect(() => {
@@ -266,21 +291,30 @@ export default function Relaxation() {
         setProgress((audio.currentTime / audio.duration) * 100);
       }
     };
-    const onLoaded = () => setDuration(audio.duration || 0);
+    const onLoaded = () => {
+      setDuration(audio.duration || 0);
+      if (current) setAvailable((prev) => ({ ...prev, [current.id]: true }));
+    };
     const onEnded = () => {
       setIsPlaying(false);
       setProgress(0);
       setCurrentTime(0);
     };
+    const onError = () => {
+      setIsPlaying(false);
+      if (current) setAvailable((prev) => ({ ...prev, [current.id]: false }));
+    };
 
     audio.addEventListener('timeupdate', onTimeUpdate);
     audio.addEventListener('loadedmetadata', onLoaded);
     audio.addEventListener('ended', onEnded);
+    audio.addEventListener('error', onError);
 
     return () => {
       audio.removeEventListener('timeupdate', onTimeUpdate);
       audio.removeEventListener('loadedmetadata', onLoaded);
       audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
     };
   }, [current]);
 
@@ -319,6 +353,7 @@ export default function Relaxation() {
     setIsPlaying(false);
     setProgress(0);
     setCurrentTime(0);
+    setDuration(0);
 
     // Small delay so the new src is set
     setTimeout(() => {
@@ -367,7 +402,7 @@ export default function Relaxation() {
   return (
     <div className="relaxation-page">
       {/* Hidden audio element */}
-      <audio ref={audioRef} preload="metadata" />
+      <audio ref={audioRef} preload="metadata" loop />
 
       {/* Header */}
       <header className="rl-header">
@@ -406,6 +441,7 @@ export default function Relaxation() {
                 <p>{exp.description}</p>
                 <div className="rl-card-meta">
                   <span>{exp.duration} min</span>
+                  {isMissing(exp) && <span className="rl-audio-note">Audio pending</span>}
                   <button
                     className={`rl-fav-btn ${favorites.includes(exp.id) ? 'active' : ''}`}
                     onClick={() => toggleFavorite(exp.id)}
@@ -512,7 +548,7 @@ export default function Relaxation() {
                   <p>{exp.description}</p>
                   <div className="rl-card-meta">
                     <span>{exp.duration} min</span>
-                    {!exp.audioSrc && <span className="rl-audio-note">Audio pending</span>}
+                    {isMissing(exp) && <span className="rl-audio-note">Audio pending</span>}
                   </div>
                 </div>
               </article>
@@ -546,7 +582,7 @@ export default function Relaxation() {
               onClick={togglePlay}
               className="rl-ctrl-btn play"
               aria-label={isPlaying ? 'Pause' : 'Play'}
-              disabled={!current.audioSrc}
+              disabled={isMissing(current)}
             >
               {isPlaying ? (
                 <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
@@ -580,9 +616,9 @@ export default function Relaxation() {
             />
           </div>
 
-          {!current.audioSrc && (
+          {isMissing(current) && (
             <p className="rl-player-note">
-              Audio file not yet added. Place the file in <code>/public/audio/</code> and set <code>audioSrc</code> in the data.
+              This sound isn't available yet. Add <code>{current.id}.wav</code> to <code>/public/audio/</code> to play it.
             </p>
           )}
         </div>

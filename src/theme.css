@@ -142,3 +142,93 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
   border-color: #33372c;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
+/* Relaxation Library – dark mode */
+[data-theme='dark'] .rl-featured-card,
+[data-theme='dark'] .rl-card,
+[data-theme='dark'] .rl-featured-body,
+[data-theme='dark'] .rl-card-body {
+  background: #2a2e24;
+  border-color: #3a3e32;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+[data-theme='dark'] .rl-featured-card h3,
+[data-theme='dark'] .rl-card h3 {
+  color: var(--charcoal);
+}
+[data-theme='dark'] .rl-featured-card p,
+[data-theme='dark'] .rl-card p,
+[data-theme='dark'] .rl-card-meta,
+[data-theme='dark'] .rl-fav-btn {
+  color: var(--warm-gray);
+}
+[data-theme='dark'] .rl-fav-btn.active {
+  color: #d98a74;
+}
+[data-theme='dark'] .rl-category-tag {
+  background: #33372c;
+  color: var(--charcoal);
+}
+[data-theme='dark'] .rl-search,
+[data-theme='dark'] .rl-duration-select,
+[data-theme='dark'] .rl-pill {
+  background: #2a2e24;
+  border-color: #3a3e32;
+  color: var(--charcoal);
+}
+[data-theme='dark'] .rl-pill.active {
+  background: var(--eucalyptus);
+  color: #1e211a;
+}
+[data-theme='dark'] .rl-player {
+  background: #23261e;
+  border-color: #3a3e32;
+  color: var(--charcoal);
+}
+[data-theme='dark'] .rl-player span,
+[data-theme='dark'] .rl-time,
+[data-theme='dark'] .rl-player-note {
+  color: var(--warm-gray);
+}
+[data-theme='dark'] .rl-progress-bar {
+  background: #3a3e32;
+}
+/* Solutions – dark mode */
+[data-theme='dark'] .sol-card {
+  background: linear-gradient(145deg, #2a2e24, #23261e 60%, #1e211a);
+  border-color: #3a3e32;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+[data-theme='dark'] .sol-option {
+  background: #2f3329;
+  border-color: #3f4336;
+  color: var(--charcoal);
+}
+[data-theme='dark'] .sol-option span {
+  color: #a9ab98;
+}
+[data-theme='dark'] .sol-option:hover {
+  border-color: var(--eucalyptus);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+[data-theme='dark'] .sol-why,
+[data-theme='dark'] .sol-progress {
+  color: #a9ab98;
+}
+[data-theme='dark'] .sol-btn {
+  background: var(--eucalyptus);
+  color: #1e211a;
+}
+[data-theme='dark'] .sol-btn:hover {
+  background: var(--sage);
+}
+[data-theme='dark'] .sol-btn.ghost {
+  background: transparent;
+  color: var(--charcoal);
+  border-color: #3f4336;
+}
+[data-theme='dark'] .sol-btn.ghost:hover {
+  background: #2f3329;
+}
+[data-theme='dark'] .sol-link {
+  color: var(--eucalyptus);
+}
