@@ -18,7 +18,7 @@ function App() {
 
   function renderPage() {
     switch (activePage) {
-      case 'Solutions': return <Solutions />
+      case 'Solutions': return <Solutions onNavigate={setActivePage} />
       case 'Sound Studio': return <SoundStudio />
       case 'Relaxation Library': return <Relaxation />
       case 'Wellness Insights': return <Wellness />

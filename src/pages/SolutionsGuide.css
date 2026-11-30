@@ -1,0 +1,75 @@
+.sol-wrap { max-width: 900px; }
+
+.sol-card {
+  background: linear-gradient(145deg, #fbfaf6, var(--ivory, #f5f3e8) 55%, var(--sage, #e7e8d6));
+  border: 2px solid #fbfaf6;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(80, 92, 73, 0.12);
+  padding: clamp(22px, 2.4vw, 44px);
+}
+
+.sol-card h2 { margin: 0 0 18px; font-size: clamp(24px, 2.2vw, 36px); color: var(--charcoal, #2f3228); }
+.sol-progress { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm-gray, #6b6d60); }
+
+.sol-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sol-options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.sol-option {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 18px 20px;
+  border: 2px solid var(--soft-stone, #d8d9c6);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--charcoal, #2f3228);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.sol-option strong { font-size: 17px; font-weight: 600; }
+.sol-option span { font-size: 14px; color: var(--warm-gray, #6b6d60); line-height: 1.5; }
+.sol-option:hover { transform: translateY(-2px); border-color: var(--eucalyptus, #77795b); box-shadow: 0 10px 24px rgba(80, 92, 73, 0.14); }
+.sol-option:focus-visible { outline: 2px solid var(--eucalyptus, #77795b); outline-offset: 3px; }
+
+.sol-why { margin: 0 0 14px; color: var(--warm-gray, #6b6d60); line-height: 1.7; font-size: 16px; }
+
+.sol-steps { margin: 0 0 22px; padding-left: 22px; color: var(--charcoal, #2f3228); line-height: 1.8; font-size: 15px; }
+
+.sol-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.sol-btn {
+  padding: 13px 26px;
+  border: none;
+  border-radius: 999px;
+  background: var(--deep-olive, #5c6045);
+  color: var(--ivory, #f5f3e8);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.sol-btn:hover { background: var(--charcoal, #2f3228); }
+.sol-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sol-btn.ghost { background: transparent; color: var(--deep-olive, #5c6045); border: 2px solid var(--soft-stone, #d8d9c6); }
+.sol-btn.ghost:hover { background: var(--sage, #e7e8d6); }
+
+.sol-link {
+  display: block;
+  margin-top: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--deep-olive, #5c6045);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sol-link:disabled { opacity: 0.5; cursor: default; text-decoration: none; }
+
+.sol-note { margin: 18px 4px 0; font-size: 13px; line-height: 1.6; color: var(--warm-gray, #6b6d60); }
+
+@media (max-width: 700px) {
+  .sol-options, .sol-options.two { grid-template-columns: 1fr; }
+}
